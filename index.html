@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Placement Test — Test 1 | By Teacher Hasani-Nejad</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Vazirmatn (for Persian/Farsi UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            fa: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+    }
+    /* Keep all English exam content strictly LTR with Inter font */
+    .exam-ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- =====================================================================
+       PERSISTENT TOP UTILITY BAR (Language Toggle always accessible)
+  ====================================================================== -->
+  <div class="sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-semibold text-slate-200 truncate" data-i18n="topBarBrand">
+        English Placement Test — Test 1 &bull; By Teacher Hasani-Nejad
+      </div>
+      <button
+        id="langToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold tracking-wide transition shrink-0"
+        aria-label="Switch language between English and Persian"
+      >
+        <span id="langBadgeEn" class="text-amber-300">EN</span>
+        <span class="text-slate-400">/</span>
+        <span id="langBadgeFa" class="text-slate-300 font-fa">فارسی</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Non-blocking feedback for paste block, copy, etc.)
+  ====================================================================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl transition-all duration-300 max-w-md text-center">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- =====================================================================
+       CUSTOM CONFIRMATION / WARNING MODAL (Replaces alert() & confirm())
+  ====================================================================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+          <p id="modalBody" class="mt-1.5 text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 shadow-sm transition">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY EXAM HEADER BAR (Visible during General Test & Writing)
+  ====================================================================== -->
+  <header id="examHeader" class="hidden sticky top-[41px] z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand & Current Section -->
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 truncate" data-i18n="headerSubtitle">
+            Placement Test 1 &bull; By Teacher Hasani-Nejad
+          </p>
+          <h1 id="headerSectionTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">
+            Section 1: Listening (Q1–20)
+          </h1>
+        </div>
+
+        <!-- Timer Pill -->
+        <div id="timerBadge" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0 transition-colors" dir="ltr">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-tight">60:00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Section Tabs (General Test only) -->
+      <div id="generalProgressWrap" class="mt-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span id="answeredCountText" class="font-medium">0 / 80 answered</span>
+          <span id="progressPercentText" class="font-semibold text-indigo-600">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <nav class="mt-2.5 grid grid-cols-4 gap-1.5" aria-label="Test Sections">
+          <button type="button" data-section="listening" data-i18n="tabListening" class="section-tab px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center border">
+            1. Listening
+          </button>
+          <button type="button" data-section="grammar" data-i18n="tabGrammar" class="section-tab px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center border">
+            2. Grammar
+          </button>
+          <button type="button" data-section="vocabulary" data-i18n="tabVocabulary" class="section-tab px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center border">
+            3. Vocabulary
+          </button>
+          <button type="button" data-section="reading" data-i18n="tabReading" class="section-tab px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center border">
+            4. Reading
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+  ====================================================================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- -------------------------------------------------------------------
+         VIEW 1: WELCOME / START SCREEN
+    -------------------------------------------------------------------- -->
+    <section id="viewWelcome" class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-slate-800 px-6 py-8 sm:px-8 sm:py-10 text-white">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold tracking-wide uppercase" data-i18n="welcomeBadge">
+            British English &bull; Adult
+          </span>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="welcomeTitle">
+            English Placement Test — Test 1
+          </h1>
+          <p class="mt-1.5 text-indigo-100 text-sm sm:text-base font-medium" data-i18n="welcomeByline">
+            By Teacher Hasani-Nejad
+          </p>
+        </div>
+
+        <!-- Instructions & Student Details Form -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700" data-i18n="overviewHeading">Test Overview &amp; Instructions</h2>
+            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span data-i18n-html="overviewItem1"><strong>General Test (60 minutes):</strong> 80 multiple-choice questions across 4 sections — Listening (20), Grammar (30), Vocabulary (20), and Reading (10).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span data-i18n-html="overviewItem2"><strong>Listening Rule:</strong> You will hear the Listening recording <strong>only ONCE</strong>. Make sure your headphones or speakers are ready before starting.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span data-i18n-html="overviewItem3"><strong>Writing &amp; Speaking (Optional):</strong> After the General Test, you will have 30 minutes for a short Writing task, followed by a brief Speaking voice-note task.</span>
+              </li>
+            </ul>
+          </div>
+
+          <form id="startForm" class="space-y-4" novalidate>
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span data-i18n="labelName">Full Name</span> <span class="text-rose-500">*</span>
+              </label>
+              <input
+                id="studentName"
+                type="text"
+                required
+                data-i18n-placeholder="placeholderName"
+                placeholder="e.g., Sara Mohammadi"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+            </div>
+
+            <div>
+              <label for="studentContact" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span data-i18n="labelContact">Phone / Telegram / WhatsApp</span> <span class="text-rose-500">*</span>
+              </label>
+              <input
+                id="studentContact"
+                type="text"
+                required
+                data-i18n-placeholder="placeholderContact"
+                placeholder="e.g., +98 912 345 6789 or @username"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+            </div>
+
+            <p id="startFormError" class="hidden text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5" data-i18n="startFormError">
+              Please enter both your Full Name and your Phone / Telegram / WhatsApp contact to begin.
+            </p>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2"
+            >
+              <span data-i18n="startBtn">Start Placement Test</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 2: GENERAL TEST (Listening, Grammar, Vocabulary, Reading)
+    -------------------------------------------------------------------- -->
+    <section id="viewGeneralTest" class="hidden space-y-6">
+
+      <!-- SECTION 1: LISTENING -->
+      <div id="section-listening" class="test-section space-y-6">
+        <!-- Sticky 1-Play Audio Player Card -->
+        <div class="sticky top-[173px] sm:top-[177px] z-30 bg-white rounded-2xl shadow-md border border-indigo-200 p-4 sm:p-5">
+          <audio id="listeningAudio" preload="metadata"></audio>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button
+                id="playAudioBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed text-white font-bold text-sm shadow-sm transition flex items-center gap-2 shrink-0"
+              >
+                <svg id="playAudioIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+                <span id="playAudioBtnText">Play Audio (1 Play Only)</span>
+              </button>
+              <div class="min-w-0">
+                <p id="audioStatusLabel" class="text-xs sm:text-sm font-semibold text-slate-800">
+                  Ready to play
+                </p>
+                <p class="text-xs text-slate-500 font-mono" dir="ltr">
+                  <span id="audioCurrentTime">00:00</span> / <span id="audioDuration">--:--</span>
+                </p>
+              </div>
+            </div>
+            <span id="audioLockBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold self-start sm:self-center">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+              <span data-i18n="audioLockBadge">One play only &bull; No rewind</span>
+            </span>
+          </div>
+
+          <!-- Non-interactive progress bar -->
+          <div class="mt-3 w-full h-2 bg-slate-200 rounded-full overflow-hidden" dir="ltr">
+            <div id="audioProgressFill" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 0%;"></div>
+          </div>
+
+          <!-- Pre-play Warning -->
+          <p id="audioWarningText" class="mt-2.5 text-xs text-amber-700 bg-amber-50/80 border border-amber-200/80 rounded-xl px-3 py-2" data-i18n-html="audioWarning">
+            <strong>Important:</strong> You can only play this recording <strong>ONCE</strong>. Make sure your volume is up before pressing Play.
+          </p>
+
+          <!-- Missing Audio Friendly Notice (Shown if MP3 cannot be loaded) -->
+          <div id="audioErrorNotice" class="hidden mt-2.5 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5" data-i18n-html="audioErrorNotice">
+            <strong>Audio file not found:</strong> Please make sure <code class="font-mono font-bold bg-rose-100 px-1.5 py-0.5 rounded">test1_audio.mp3</code> is placed in the same folder as this HTML file.
+          </div>
+        </div>
+
+        <!-- Listening Questions Container (Populated by JS, strictly LTR) -->
+        <div id="listeningQuestionsContainer" class="space-y-6 exam-ltr"></div>
+      </div>
+
+      <!-- SECTION 2: GRAMMAR -->
+      <div id="section-grammar" class="test-section hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="grammarTitle">Section 2: Grammar (Questions 21–50)</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="grammarDesc">Choose the correct answer to complete each sentence.</p>
+        </div>
+        <div id="grammarQuestionsContainer" class="space-y-4 exam-ltr"></div>
+      </div>
+
+      <!-- SECTION 3: VOCABULARY -->
+      <div id="section-vocabulary" class="test-section hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="vocabTitle">Section 3: Vocabulary (Questions 51–70)</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="vocabDesc">Choose the correct word to complete each sentence.</p>
+        </div>
+        <div id="vocabularyQuestionsContainer" class="space-y-4 exam-ltr"></div>
+      </div>
+
+      <!-- SECTION 4: READING -->
+      <div id="section-reading" class="test-section hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="readingTitle">Section 4: Reading (Questions 71–80)</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="readingDesc">Read each brief text carefully and choose the best answer for each question.</p>
+        </div>
+        <div id="readingQuestionsContainer" class="space-y-6 exam-ltr"></div>
+      </div>
+
+      <!-- Bottom Section Navigation Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button
+          id="prevSectionBtn"
+          type="button"
+          data-i18n="prevSectionBtn"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+        >
+          &larr; Previous Section
+        </button>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <button
+            id="nextSectionBtn"
+            type="button"
+            data-i18n="nextSectionBtn"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition"
+          >
+            Next Section &rarr;
+          </button>
+          <button
+            id="finishGeneralBtn"
+            type="button"
+            data-i18n="finishGeneralBtn"
+            class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition"
+          >
+            Finish General Test &amp; Continue to Writing &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 3: SECTION 5 — WRITING TEST (30 MINUTES)
+    -------------------------------------------------------------------- -->
+    <section id="viewWriting" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider" data-i18n="writingBadge">
+            Section 5 &bull; 30 Minutes
+          </span>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-900" data-i18n="writingTitle">Optional Writing Test</h2>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed" data-i18n-html="writingDesc">
+            Choose <strong>ONE</strong> topic below and write about it. Answer all the questions in the task. There are no right or wrong answers — write as much as you can in the time allowed.
+          </p>
+        </div>
+
+        <!-- Topic Selection Radio Cards (English prompts strictly LTR) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 exam-ltr">
+          <label class="writing-topic-card cursor-pointer block rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 p-4 transition">
+            <div class="flex items-start gap-3">
+              <input type="radio" name="writingTopic" value="Topic 1: Email about your city" checked class="mt-1 w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">Topic 1: Your City (Email)</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Write an email to a friend in another city or country. Describe your city, and tell him or her to visit your city. Talk about the things that make your city great.
+                </p>
+              </div>
+            </div>
+          </label>
+
+          <label class="writing-topic-card cursor-pointer block rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white p-4 transition">
+            <div class="flex items-start gap-3">
+              <input type="radio" name="writingTopic" value="Topic 2: Life balance" class="mt-1 w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">Topic 2: Life Balance (Essay)</span>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Life is all about balance. How do you balance the responsibilities in your life? Work, school, family, and friends. What advice do you have to help busy people achieve this balance? Give examples to support your answer.
+                </p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Essay Textarea (LTR for English typing) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="writingEssay" class="text-sm font-semibold text-slate-700" data-i18n="writingRespLabel">Your Response (in English)</label>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+              <span data-i18n="wordCountLabel">Word count:</span> <span id="wordCountDisplay" class="text-indigo-600 font-bold">0</span>
+            </span>
+          </div>
+          <textarea
+            id="writingEssay"
+            rows="12"
+            dir="ltr"
+            data-i18n-placeholder="writingPlaceholder"
+            placeholder="Start typing your response in English here... (Copy and paste is disabled for this writing task.)"
+            class="exam-ltr w-full p-4 rounded-2xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition resize-y"
+          ></textarea>
+          <p class="mt-1.5 text-xs text-slate-500" data-i18n="pasteDisabledNote">
+            Note: Copy-pasting and drag-and-drop are disabled to ensure authentic placement results.
+          </p>
+        </div>
+
+        <!-- Submit / Skip Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button
+            id="skipWritingBtn"
+            type="button"
+            data-i18n="skipWritingBtn"
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100 font-semibold text-sm transition"
+          >
+            Skip Writing &amp; View Results
+          </button>
+          <button
+            id="submitAllBtn"
+            type="button"
+            data-i18n="submitAllBtn"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md shadow-indigo-200 transition"
+          >
+            Submit Test &amp; View Results
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 4: FINAL RESULTS & SPEAKING VOICE NOTE SECTION
+    -------------------------------------------------------------------- -->
+    <section id="viewResults" class="hidden space-y-6">
+
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-slate-800 px-6 py-7 sm:px-8 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200" data-i18n="resultsSubtitle">
+                Placement Test 1 Results &bull; By Teacher Hasani-Nejad
+              </p>
+              <h2 id="resStudentName" class="mt-1 text-2xl sm:text-3xl font-extrabold">Student Name</h2>
+            </div>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="syncStatusText">Ready to send via Telegram/WhatsApp</span>
+            </span>
+          </div>
+
+          <!-- Big Score & CEFR/GSE Badges -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+              <p class="text-xs text-indigo-200 font-medium uppercase tracking-wide" data-i18n="totalScoreLabel">Total Score</p>
+              <p class="mt-1 text-3xl font-extrabold" dir="ltr"><span id="resTotalScore">0</span> <span class="text-lg font-semibold text-indigo-200">/ 80</span></p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+              <p class="text-xs text-indigo-200 font-medium uppercase tracking-wide" data-i18n="cefrLabel">CEFR Level</p>
+              <p id="resCefrLevel" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-300" dir="ltr">—</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15">
+              <p class="text-xs text-indigo-200 font-medium uppercase tracking-wide" data-i18n="gseLabel">GSE Range</p>
+              <p id="resGseLevel" class="mt-1 text-2xl sm:text-3xl font-extrabold" dir="ltr">—</p>
+            </div>
+          </div>
+
+          <!-- Special Placement Note (e.g. for 76-80) -->
+          <div id="resNoteBox" class="hidden mt-4 rounded-2xl bg-amber-400/20 border border-amber-300/40 px-4 py-3 text-sm text-amber-100 font-medium">
+            <span id="resNoteText"></span>
+          </div>
+        </div>
+
+        <!-- 4-Skill Breakdown & Send Buttons -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="breakdownHeading">Section Breakdown</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500" data-i18n="skillListening">Listening</p>
+                <p class="mt-1 text-xl font-extrabold text-slate-900" dir="ltr"><span id="resListening">0</span><span class="text-sm font-medium text-slate-400"> / 20</span></p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500" data-i18n="skillGrammar">Grammar</p>
+                <p class="mt-1 text-xl font-extrabold text-slate-900" dir="ltr"><span id="resGrammar">0</span><span class="text-sm font-medium text-slate-400"> / 30</span></p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500" data-i18n="skillVocabulary">Vocabulary</p>
+                <p class="mt-1 text-xl font-extrabold text-slate-900" dir="ltr"><span id="resVocabulary">0</span><span class="text-sm font-medium text-slate-400"> / 20</span></p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center">
+                <p class="text-xs font-semibold text-slate-500" data-i18n="skillReading">Reading</p>
+                <p class="mt-1 text-xl font-extrabold text-slate-900" dir="ltr"><span id="resReading">0</span><span class="text-sm font-medium text-slate-400"> / 10</span></p>
+              </div>
+            </div>
+
+            <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span class="font-semibold text-slate-700" data-i18n="writingSectionLabel">Writing Section:</span>
+              <span id="resWritingStatus" class="text-slate-600 font-medium">Skipped</span>
+            </div>
+          </div>
+
+          <!-- Send Results Action Buttons -->
+          <div class="pt-2 border-t border-slate-100">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="sendResultsHeading">Send Your Results to Teacher Hasani-Nejad</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <a
+                id="sendTelegramBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-sm transition"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span data-i18n="sendTelegramBtn">Send via Telegram</span>
+              </a>
+
+              <a
+                id="sendWhatsappBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span data-i18n="sendWhatsappBtn">Send via WhatsApp</span>
+              </a>
+
+              <button
+                id="copyResultBtn"
+                type="button"
+                class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyResultBtnText" data-i18n="copyResultBtn">Copy Result Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Speaking Test Card (Option A — Voice Note) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider" data-i18n="speakingBadge">
+            Final Step &bull; Speaking Test (Voice Note)
+          </span>
+          <h3 class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="speakingTitle">Optional Speaking Test</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed" data-i18n-html="speakingDesc">
+            You will talk about the two tasks below. There are no right or wrong answers on this test. Be sure to say as much as you can in the time allowed. Use the planning box to plan your answer, then send a voice message answering both tasks to <strong>Teacher Hasani-Nejad</strong> on Telegram or WhatsApp.
+          </p>
+        </div>
+
+        <!-- Speaking Tasks + Interactive Timers (English prompts strictly LTR) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Task 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div class="exam-ltr">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Task 1</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">60 seconds</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-700 leading-relaxed">
+                Speak for 60 seconds. Think of a close friend. How did you meet? Describe his or her personality, and talk about what you like most about him/her.
+              </p>
+            </div>
+            <div class="flex items-center justify-between bg-white rounded-xl border border-slate-200 px-3.5 py-2.5" dir="ltr">
+              <span id="speakingTimer1" class="font-mono font-bold text-lg text-slate-900">01:00</span>
+              <div class="flex items-center gap-2">
+                <button id="startSpeak1Btn" type="button" data-i18n="timerStart" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Start</button>
+                <button id="resetSpeak1Btn" type="button" data-i18n="timerReset" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Task 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div class="exam-ltr">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Task 2</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">90 seconds</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-700 leading-relaxed">
+                Speak for 90 seconds. Some people like to work alone. Others like to work in groups. What do you like to do? Give your opinions and reasons to support your answer.
+              </p>
+            </div>
+            <div class="flex items-center justify-between bg-white rounded-xl border border-slate-200 px-3.5 py-2.5" dir="ltr">
+              <span id="speakingTimer2" class="font-mono font-bold text-lg text-slate-900">01:30</span>
+              <div class="flex items-center gap-2">
+                <button id="startSpeak2Btn" type="button" data-i18n="timerStart" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Start</button>
+                <button id="resetSpeak2Btn" type="button" data-i18n="timerReset" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planning Notes Scratchpad -->
+        <div>
+          <label for="speakingNotes" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="speakingNotesLabel">
+            Planning Notes (Optional — for your own use before recording)
+          </label>
+          <textarea
+            id="speakingNotes"
+            rows="4"
+            data-i18n-placeholder="speakingNotesPlaceholder"
+            placeholder="Jot down key words or ideas for Task 1 and Task 2 here..."
+            class="w-full p-3.5 rounded-2xl border border-slate-300 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          ></textarea>
+        </div>
+
+        <!-- Voice Note CTA -->
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-indigo-950" data-i18n="voiceReadyTitle">Ready to record your voice message?</p>
+            <p class="text-xs sm:text-sm text-indigo-800 mt-0.5" data-i18n="voiceReadyDesc">
+              Open Telegram or WhatsApp and send a voice note answering Task 1 and Task 2 to Teacher Hasani-Nejad.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a
+              id="speakTelegramBtn"
+              href="https://t.me/MohammadJavadH"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="openTelegramBtn"
+              class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow-sm transition"
+            >
+              Open Telegram
+            </a>
+            <a
+              id="speakWhatsappBtn"
+              href="https://wa.me/989113362538"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="openWhatsappBtn"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition"
+            >
+              Open WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="mt-auto py-6 border-t border-slate-200 bg-white text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-700" data-i18n="footerTitle">English Placement Test — Test 1 (Form A, British English, Adult)</p>
+    <p class="mt-1" data-i18n="footerByline">By Teacher Hasani-Nejad</p>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * CONFIGURATION (Edit GOOGLE_SCRIPT_URL after deploying Apps Script)
+     * =====================================================================
+     */
+    const CONFIG = {
+      GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz7CHeZao37juLs1dD8jUFTzkvYd7RMKthKtJemCS4G6qb5Pad3m0Yf21h0p9Rrum92/exec",
+      AUDIO_FILE: "test1_audio.mp3",
+      TELEGRAM_URL: "https://t.me/MohammadJavadH",
+      WHATSAPP_NUMBER: "989113362538",
+      GENERAL_TEST_MINUTES: 60,
+      WRITING_TEST_MINUTES: 30
+    };
+
+    /**
+     * =====================================================================
+     * OFFICIAL TEST 1 FORM A QUESTION BANK (80 QUESTIONS + ANSWER KEYS)
+     * =====================================================================
+     */
+    const LISTENING_GROUPS = [
+      {
+        title: "Recording 1 (Questions 1–4)",
+        instruction: "Listen to the conversation. Then answer questions 1–4.",
+        questions: [
+          { id: 1, q: "Which subject does the woman like?", opts: { a: "Math", b: "Science", c: "History", d: "English" }, ans: "c" },
+          { id: 2, q: "What will the woman help the man do?", opts: { a: "Write a paper.", b: "Do homework.", c: "Take notes.", d: "Find a book." }, ans: "b" },
+          { id: 3, q: "What does the woman do every Thursday?", opts: { a: "Go to the library.", b: "Have class.", c: "Go to work.", d: "Meet her teacher." }, ans: "c" },
+          { id: 4, q: "What does the woman tell the man to do?", opts: { a: "Come to her English class.", b: "Meet her at work.", c: "Work until five o'clock.", d: "Bring his book to the library." }, ans: "d" }
+        ]
+      },
+      {
+        title: "Recording 2 (Questions 5–8)",
+        instruction: "Listen to the conversation. Then answer questions 5–8.",
+        questions: [
+          { id: 5, q: "What are the man and woman doing?", opts: { a: "Listening to music", b: "Watching videos", c: "Talking on the phone", d: "Shopping for a gift" }, ans: "d" },
+          { id: 6, q: "What does the man say about the phone?", opts: { a: "The color is great.", b: "The color is too bright.", c: "The screen size is just right.", d: "The screen size is too small." }, ans: "b" },
+          { id: 7, q: "Why does the woman think John needs a bag?", opts: { a: "He likes bags.", b: "His bag is too small.", c: "He needs a bag for work.", d: "He doesn't have a bag." }, ans: "c" },
+          { id: 8, q: "What will the man do next?", opts: { a: "Call John on the phone.", b: "Buy the headphones.", c: "Look for a different bag.", d: "Help the woman find a new phone." }, ans: "b" }
+        ]
+      },
+      {
+        title: "Recording 3 (Questions 9–12)",
+        instruction: "Listen to the conversation. Then answer questions 9–12.",
+        questions: [
+          { id: 9, q: "Who is Julie going to dinner with?", opts: { a: "Her husband", b: "Her friend", c: "Her kids", d: "Her team" }, ans: "b" },
+          { id: 10, q: "Has Julie been to the restaurant before?", opts: { a: "No, she has never been there.", b: "No, she doesn't like Italian food.", c: "Yes, she has been there many times.", d: "Yes, she went there with her team last week." }, ans: "c" },
+          { id: 11, q: "What does Mark ask Julie to do at the restaurant?", opts: { a: "Talk to Antonio.", b: "Meet his wife and kids.", c: "Ask about their lunch menu.", d: "Make a reservation." }, ans: "d" },
+          { id: 12, q: "What is Julie and Mark's relationship?", opts: { a: "They are co-workers.", b: "They are neighbours.", c: "They are married.", d: "They are friends." }, ans: "a" }
+        ]
+      },
+      {
+        title: "Recording 4 (Questions 13–16)",
+        instruction: "Listen to the conversation. Then answer questions 13–16.",
+        questions: [
+          { id: 13, q: "Why is the woman late?", opts: { a: "She missed her train.", b: "Her train was late.", c: "There was a train accident.", d: "She was hurt in an accident." }, ans: "c" },
+          { id: 14, q: "Why was the woman lost?", opts: { a: "She went to the wrong street.", b: "She didn't know the area well.", c: "No one helped her.", d: "She took the wrong bus." }, ans: "b" },
+          { id: 15, q: "What was wrong with the woman's phone?", opts: { a: "She lost it.", b: "She didn't have internet.", c: "She couldn't text.", d: "She left it at work." }, ans: "b" },
+          { id: 16, q: "Why did the woman walk from Canal Street?", opts: { a: "She couldn't find the bus.", b: "She thought walking was faster.", c: "She wanted to walk.", d: "People told her to walk." }, ans: "b" }
+        ]
+      },
+      {
+        title: "Recording 5 (Questions 17–20)",
+        instruction: "Listen to the talk. Then answer questions 17–20.",
+        questions: [
+          { id: 17, q: "What is this talk about?", opts: { a: "How to enjoy writing", b: "How to start writing", c: "How to get writing jobs", d: "How to become a better writer" }, ans: "c" },
+          { id: 18, q: "Why does the speaker talk about writing presentations?", opts: { a: "It's an important writing skill.", b: "It's a type of writing job.", c: "It's a way to practice your writing.", d: "It's a way to share your writing with others." }, ans: "b" },
+          { id: 19, q: "What is the best topic to write about?", opts: { a: "Technology topics", b: "Topics online", c: "Topics you like", d: "Popular topics" }, ans: "c" },
+          { id: 20, q: "Why should you make your own website?", opts: { a: "You can write about topics you enjoy.", b: "People can find your writing online.", c: "Many writers have their own websites.", d: "You can meet other writers online." }, ans: "b" }
+        ]
+      }
+    ];
+
+    const GRAMMAR_QUESTIONS = [
+      { id: 21, q: "_____ me at the restaurant after work.", opts: { a: "Meet", b: "Meeting", c: "Will meet", d: "To meet" }, ans: "a" },
+      { id: 22, q: "A: _____ you live?\nB: I live in Jamestown.", opts: { a: "Where", b: "Where is", c: "Where do", d: "Where does" }, ans: "c" },
+      { id: 23, q: "I need to buy _____ bread. Can we stop at the shop?", opts: { a: "any", b: "some", c: "many", d: "much" }, ans: "b" },
+      { id: 24, q: "The view is beautiful _____ the evening.", opts: { a: "on", b: "at", c: "in", d: "to" }, ans: "c" },
+      { id: 25, q: "We enjoy _____ family dinner on Sunday evenings.", opts: { a: "have", b: "had", c: "to have", d: "having" }, ans: "d" },
+      { id: 26, q: "I _____ TV when you called.", opts: { a: "watch", b: "watched", c: "am watching", d: "was watching" }, ans: "d" },
+      { id: 27, q: "I spoke to _____ hotel manager about the problem with our room.", opts: { a: "the", b: "a", c: "some", d: "any" }, ans: "a" },
+      { id: 28, q: "_____ two libraries in the city.", opts: { a: "They are", b: "There is", c: "It is", d: "There are" }, ans: "d" },
+      { id: 29, q: "A: Do you want something to drink?\nB: I _____ a cup of tea please.", opts: { a: "like", b: "can like", c: "could like", d: "would like" }, ans: "d" },
+      { id: 30, q: "I _____ early tomorrow morning.", opts: { a: "am going to wake up", b: "wake up", c: "woke up", d: "was waking up" }, ans: "a" },
+      { id: 31, q: "_____ the rain, they moved the concert inside.", opts: { a: "Despite", b: "Because of", c: "However", d: "Even though" }, ans: "b" },
+      { id: 32, q: "The cinema is _____ Hudson Street.", opts: { a: "on", b: "in", c: "between", d: "under" }, ans: "b" },
+      { id: 33, q: "I _____ John at the party yesterday.", opts: { a: "see", b: "saw", c: "was seeing", d: "have seen" }, ans: "b" },
+      { id: 34, q: "This test is _____ than the last test.", opts: { a: "easy", b: "easier", c: "easiest", d: "the easiest" }, ans: "b" },
+      { id: 35, q: "Ben _____ right now. He is at the library.", opts: { a: "doesn't work", b: "didn't work", c: "isn't working", d: "wasn't working" }, ans: "c" },
+      { id: 36, q: "I don't know anyone _____ lives here. Do you?", opts: { a: "who", b: "when", c: "where", d: "which" }, ans: "a" },
+      { id: 37, q: "Can you bring me _____ jeans behind you?", opts: { a: "that", b: "this", c: "those", d: "these" }, ans: "c" },
+      { id: 38, q: "Did you _____ to the football match last night?", opts: { a: "go", b: "went", c: "have gone", d: "were going" }, ans: "a" },
+      { id: 39, q: "We have ten science teachers. All the _____ offices are on the second floor.", opts: { a: "teacher", b: "teachers", c: "teacher's", d: "teachers'" }, ans: "d" },
+      { id: 40, q: "A: _____ you go to London?\nB: I went last year.", opts: { a: "Why did", b: "When did", c: "When were", d: "Where were" }, ans: "b" },
+      { id: 41, q: "You've met Jonas before, _____?", opts: { a: "have you", b: "haven't you", c: "did you", d: "didn't you" }, ans: "b" },
+      { id: 42, q: "I have a lot of meetings this morning, so let's meet _____ lunch.", opts: { a: "on", b: "in", c: "after", d: "before" }, ans: "c" },
+      { id: 43, q: "We have _____ food for the party, but we need more drinks.", opts: { a: "too", b: "too much", c: "too many", d: "enough" }, ans: "d" },
+      { id: 44, q: "John loves this coffee shop and comes here every day. He _____ gets his coffee here.", opts: { a: "always", b: "never", c: "rarely", d: "sometimes" }, ans: "a" },
+      { id: 45, q: "Elizabeth loves to travel. She _____ more than twenty countries.", opts: { a: "visits", b: "visited", c: "has visited", d: "is visiting" }, ans: "c" },
+      { id: 46, q: "I _____ drive you to the airport. It's no problem at all.", opts: { a: "may", b: "must", c: "could", d: "would" }, ans: "c" },
+      { id: 47, q: "I want to visit _____.", opts: { a: "South Pole", b: "a South Pole", c: "the South Pole", d: "this South Pole" }, ans: "c" },
+      { id: 48, q: "Mark lived in Rome and Milan, so he speaks Italian very _____.", opts: { a: "good", b: "well", c: "better", d: "best" }, ans: "b" },
+      { id: 49, q: "A: Did you get the job in Bogota?\nB: Yes! I _____ move there next month.", opts: { a: "can", b: "will", c: "would", d: "might" }, ans: "b" },
+      { id: 50, q: "Chinese _____ in many communities in London.", opts: { a: "speaks", b: "spoke", c: "is spoken", d: "has spoken" }, ans: "c" }
+    ];
+
+    const VOCABULARY_QUESTIONS = [
+      { id: 51, q: "I spent too much _____ at the library. I'm late for dinner!", opts: { a: "time", b: "minute", c: "clock", d: "watch" }, ans: "a" },
+      { id: 52, q: "I like taking black and white _____ with my camera.", opts: { a: "notes", b: "breaks", c: "calls", d: "photographs" }, ans: "d" },
+      { id: 53, q: "Cathy _____ to take the job in Boston.", opts: { a: "thought", b: "decided", c: "began", d: "completed" }, ans: "b" },
+      { id: 54, q: "There are a lot of cars downtown, and _____ is really bad around high street.", opts: { a: "weather", b: "traffic", c: "tourist", d: "health" }, ans: "b" },
+      { id: 55, q: "Let's go home this _____ so we can have Sunday dinner with mom and dad.", opts: { a: "day", b: "hour", c: "tomorrow", d: "weekend" }, ans: "d" },
+      { id: 56, q: "Food and art are part of people's _____.", opts: { a: "culture", b: "religion", c: "laws", d: "ideas" }, ans: "a" },
+      { id: 57, q: "I didn't know the meaning of the word, so I _____.", opts: { a: "told", b: "wrote", c: "moved", d: "guessed" }, ans: "d" },
+      { id: 58, q: "A: Hi, Greg. I'd like to _____ you to my friend, Phil.\nB: Hi, Phil. I'm Greg.", opts: { a: "meet", b: "invite", c: "introduce", d: "remember" }, ans: "c" },
+      { id: 59, q: "Be safe, and don't walk around at night in _____ areas.", opts: { a: "unusual", b: "familiar", c: "exciting", d: "dangerous" }, ans: "d" },
+      { id: 60, q: "_____, the website doesn't accept credit card payments.", opts: { a: "Likely", b: "Rarely", c: "Suddenly", d: "Unfortunately" }, ans: "d" },
+      { id: 61, q: "A: Do you know why Tim is late?\nB: It's _____ he missed his train.", opts: { a: "early", b: "possible", c: "difficult", d: "sure" }, ans: "b" },
+      { id: 62, q: "This report is full of _____. We can't use it.", opts: { a: "plans", b: "mistakes", c: "accidents", d: "appointments" }, ans: "b" },
+      { id: 63, q: "He wants to study _____ so he can work with computers.", opts: { a: "politics", b: "science", c: "history", d: "technology" }, ans: "d" },
+      { id: 64, q: "John _____ lost his job, so he is looking for a new one.", opts: { a: "usually", b: "recently", c: "immediately", d: "regularly" }, ans: "b" },
+      { id: 65, q: "I live on one end of high street, and Sue lives on the _____ end.", opts: { a: "opposite", b: "correct", c: "wrong", d: "front" }, ans: "a" },
+      { id: 66, q: "It's not _____ to bring money. We paid for everything already.", opts: { a: "fair", b: "normal", c: "necessary", d: "appropriate" }, ans: "c" },
+      { id: 67, q: "Are you _____ to go? We have to leave now or we'll be late.", opts: { a: "easy", b: "angry", c: "ready", d: "busy" }, ans: "c" },
+      { id: 68, q: "I don't like driving. I _____ the train.", opts: { a: "need", b: "prefer", c: "suggest", d: "schedule" }, ans: "b" },
+      { id: 69, q: "It's so hot today! What's the _____?", opts: { a: "season", b: "noise", c: "environment", d: "temperature" }, ans: "d" },
+      { id: 70, q: "The police arrested the man because he tried to _____ five million dollars from his company.", opts: { a: "steal", b: "protect", c: "return", d: "earn" }, ans: "a" }
+    ];
+
+    const READING_PASSAGES = [
+      {
+        title: "Text 1 (Questions 71–73)",
+        instruction: "Read an email about parking. Then answer questions 71–73.",
+        meta: [
+          "From: Parking office",
+          "To: All workers in building 45"
+        ],
+        paragraphs: [
+          "Starting tomorrow, the office car park will close for two weeks. We need to fix the car park floor. We will also draw new lines to add twenty more parking spaces.",
+          "For the next two weeks, you can park your car in the car park on the corner of High and 1st Street. It is the car park next to the Crowne Plaza Hotel. Show your company ID card, and you can park for free.",
+          "You can also park on High Street from 9 am to 5 pm. But please remember, you cannot park on 1st Street. If you have any questions, please call the parking office at 020-9809-9090."
+        ],
+        questions: [
+          { id: 71, q: "What is this message about?", opts: { a: "A new car park", b: "Street parking rules", c: "Car park changes", d: "New parking prices" }, ans: "c" },
+          { id: 72, q: "Where can people park for the next two weeks?", opts: { a: "The new office car park", b: "The car park on High and 1st Street", c: "The Crowne Plaza Hotel car park", d: "High Street after 5 pm" }, ans: "b" },
+          { id: 73, q: "How can people park for free?", opts: { a: "By showing a company ID card", b: "By parking on 1st Street", c: "By calling the parking office", d: "By using the Crowne Plaza car park" }, ans: "a" }
+        ]
+      },
+      {
+        title: "Text 2 (Questions 74–76)",
+        instruction: "Read a page from a website about Cornwall. Then answer questions 74–76.",
+        meta: [],
+        paragraphs: [
+          "I have lived and worked in Cornwall for most of my life. It is a very special place, and I am lucky to have spent most of my life in this beautiful area. I enjoy sharing with you my favourite places to go in Cornwall. My goal with this website is to give you helpful information about our community.",
+          "<strong>MUSEUMS:</strong> There are more than 70 museums in Cornwall. This page gives you a list of all the museums, their addresses, phone numbers, the times they open and close, and ticket prices.",
+          "<strong>SLEEP:</strong> You can find a list of all the hotels in the area on this page. There is also a list of private houses to rent. You can look through all the listings and make reservations directly on this page.",
+          "<strong>SWIM:</strong> This page includes information about all the beaches in the area. Most beaches are great for swimming, but some are dangerous so read the rules on this page carefully. You can also find information about parking, food, and activities here.",
+          "I invite you to check back often as I share new information for the season. I hope you have a wonderful time during your visit to Cornwall."
+        ],
+        questions: [
+          { id: 74, q: "Why did the writer make this website?", opts: { a: "To help Cornwall visitors", b: "To talk about Cornwall rules", c: "To rent his house in Cornwall", d: "To talk about his life in Cornwall" }, ans: "a" },
+          { id: 75, q: "What information can you find on this website?", opts: { a: "Art", b: "Boats", c: "Hotels", d: "Weather" }, ans: "c" },
+          { id: 76, q: "What does the writer say about beaches?", opts: { a: "Read the rules.", b: "Some are closed.", c: "There is no parking.", d: "There is no swimming." }, ans: "a" }
+        ]
+      },
+      {
+        title: "Text 3 (Questions 77–80)",
+        instruction: "Read an article about Wilbur and Orville Wright. Then answer questions 77–80.",
+        meta: [],
+        paragraphs: [
+          "Wilbur and Orville Wright were the American inventors of the first aeroplane. Wilbur was the older of the two brothers, and they always had a close relationship. Their father, Milton Wright, often travelled for work, and he liked to bring back small toys for his children. When Wilbur was 11 years old, Milton brought a model aeroplane for his boys. The plane was made of wood and paper, and the brothers loved playing with it.",
+          "As adults, Wilbur and Orville continued to be interested in mechanics and the technology behind how things work. In the 1890s, bicycles became popular in the country. The brothers were good at fixing bicycles and began selling their own designs. They also studied the work of German flyer Otto Lilienthal. But when Lilienthal died in a flying accident, the brothers decided to start their own experiments with flying. They studied birds and how they used their wings to control their flying. They used a similar idea to invent their first plane, and on 17 December 1903, they succeeded. They flew the plane in the air for 59 seconds.",
+          "Many people, however, did not believe the brothers really flew an aeroplane. It had never been done before, and the American people didn't think flying was possible. At that time, Europe was more open to new ideas. So, the brothers moved to Europe in 1908 and spent the next few years trying to sell their aeroplanes. It took Wilbur and Orville many years after their first flight to become famous, but their first 59-second flight changed the history of the world forever."
+        ],
+        questions: [
+          { id: 77, q: "What first made the Wright brothers interested in flying?", opts: { a: "Birds", b: "A toy", c: "A bicycle", d: "Machines" }, ans: "b" },
+          { id: 78, q: "What was one job the brothers had?", opts: { a: "Inventing new technology", b: "Working for their father", c: "Making bicycle designs", d: "Writing about flying" }, ans: "c" },
+          { id: 79, q: "How did the brothers invent their first plane?", opts: { a: "They studied birds' wings.", b: "They used their bicycle designs.", c: "They copied popular technology.", d: "They used their first model aeroplane." }, ans: "a" },
+          { id: 80, q: "Why did the brothers move to Europe?", opts: { a: "They always wanted to live in Europe.", b: "They wanted to become famous around the world.", c: "They knew a German flyer who could help them.", d: "They believed they could sell their planes in Europe." }, ans: "d" }
+        ]
+      }
+    ];
+
+    /**
+     * =====================================================================
+     * INTERNATIONALIZATION (EN / FA) DICTIONARY
+     * Note: Only UI & instructions are translated; exam content stays English.
+     * =====================================================================
+     */
+    const I18N = {
+      en: {
+        topBarBrand: "English Placement Test — Test 1 • By Teacher Hasani-Nejad",
+        headerSubtitle: "Placement Test 1 • By Teacher Hasani-Nejad",
+        tabListening: "1. Listening",
+        tabGrammar: "2. Grammar",
+        tabVocabulary: "3. Vocabulary",
+        tabReading: "4. Reading",
+        welcomeBadge: "British English • Adult",
+        welcomeTitle: "English Placement Test — Test 1",
+        welcomeByline: "By Teacher Hasani-Nejad",
+        overviewHeading: "Test Overview & Instructions",
+        overviewItem1: "<strong>General Test (60 minutes):</strong> 80 multiple-choice questions across 4 sections — Listening (20), Grammar (30), Vocabulary (20), and Reading (10).",
+        overviewItem2: "<strong>Listening Rule:</strong> You will hear the Listening recording <strong>only ONCE</strong>. Make sure your headphones or speakers are ready before starting.",
+        overviewItem3: "<strong>Writing &amp; Speaking (Optional):</strong> After the General Test, you will have 30 minutes for a short Writing task, followed by a brief Speaking voice-note task.",
+        labelName: "Full Name",
+        placeholderName: "e.g., Sara Mohammadi",
+        labelContact: "Phone / Telegram / WhatsApp",
+        placeholderContact: "e.g., +98 912 345 6789 or @username",
+        startFormError: "Please enter both your Full Name and your Phone / Telegram / WhatsApp contact to begin.",
+        startBtn: "Start Placement Test",
+        audioLockBadge: "One play only • No rewind",
+        audioWarning: "<strong>Important:</strong> You can only play this recording <strong>ONCE</strong>. Make sure your volume is up before pressing Play.",
+        audioErrorNotice: "<strong>Audio file not found:</strong> Please make sure <code class=\"font-mono font-bold bg-rose-100 px-1.5 py-0.5 rounded\">test1_audio.mp3</code> is placed in the same folder as this HTML file.",
+        audioPlayBtn: "Play Audio (1 Play Only)",
+        audioPlayingBtn: "Playing (1 of 1)",
+        audioFinishedBtn: "Audio Finished (1 of 1)",
+        audioReady: "Ready to play",
+        audioPlaying: "Playing recording...",
+        audioFinished: "Audio finished",
+        audioUnavailable: "Audio file unavailable",
+        grammarTitle: "Section 2: Grammar (Questions 21–50)",
+        grammarDesc: "Choose the correct answer to complete each sentence.",
+        vocabTitle: "Section 3: Vocabulary (Questions 51–70)",
+        vocabDesc: "Choose the correct word to complete each sentence.",
+        readingTitle: "Section 4: Reading (Questions 71–80)",
+        readingDesc: "Read each brief text carefully and choose the best answer for each question.",
+        prevSectionBtn: "← Previous Section",
+        nextSectionBtn: "Next Section →",
+        finishGeneralBtn: "Finish General Test & Continue to Writing →",
+        writingBadge: "Section 5 • 30 Minutes",
+        writingTitle: "Optional Writing Test",
+        writingDesc: "Choose <strong>ONE</strong> topic below and write about it. Answer all the questions in the task. There are no right or wrong answers — write as much as you can in the time allowed.",
+        writingRespLabel: "Your Response (in English)",
+        wordCountLabel: "Word count:",
+        writingPlaceholder: "Start typing your response in English here... (Copy and paste is disabled for this writing task.)",
+        pasteDisabledNote: "Note: Copy-pasting and drag-and-drop are disabled to ensure authentic placement results.",
+        skipWritingBtn: "Skip Writing & View Results",
+        submitAllBtn: "Submit Test & View Results",
+        resultsSubtitle: "Placement Test 1 Results • By Teacher Hasani-Nejad",
+        totalScoreLabel: "Total Score",
+        cefrLabel: "CEFR Level",
+        gseLabel: "GSE Range",
+        breakdownHeading: "Section Breakdown",
+        skillListening: "Listening",
+        skillGrammar: "Grammar",
+        skillVocabulary: "Vocabulary",
+        skillReading: "Reading",
+        writingSectionLabel: "Writing Section:",
+        sendResultsHeading: "Send Your Results to Teacher Hasani-Nejad",
+        sendTelegramBtn: "Send via Telegram",
+        sendWhatsappBtn: "Send via WhatsApp",
+        copyResultBtn: "Copy Result Summary",
+        copiedText: "Copied!",
+        speakingBadge: "Final Step • Speaking Test (Voice Note)",
+        speakingTitle: "Optional Speaking Test",
+        speakingDesc: "You will talk about the two tasks below. There are no right or wrong answers on this test. Be sure to say as much as you can in the time allowed. Use the planning box to plan your answer, then send a voice message answering both tasks to <strong>Teacher Hasani-Nejad</strong> on Telegram or WhatsApp.",
+        timerStart: "Start",
+        timerPause: "Pause",
+        timerReset: "Reset",
+        speakingNotesLabel: "Planning Notes (Optional — for your own use before recording)",
+        speakingNotesPlaceholder: "Jot down key words or ideas for Task 1 and Task 2 here...",
+        voiceReadyTitle: "Ready to record your voice message?",
+        voiceReadyDesc: "Open Telegram or WhatsApp and send a voice note answering Task 1 and Task 2 to Teacher Hasani-Nejad.",
+        openTelegramBtn: "Open Telegram",
+        openWhatsappBtn: "Open WhatsApp",
+        footerTitle: "English Placement Test — Test 1 (Form A, British English, Adult)",
+        footerByline: "By Teacher Hasani-Nejad",
+        secTitles: {
+          listening: "Section 1: Listening (Q1–20)",
+          grammar: "Section 2: Grammar (Q21–50)",
+          vocabulary: "Section 3: Vocabulary (Q51–70)",
+          reading: "Section 4: Reading (Q71–80)",
+          writing: "Section 5: Writing Test"
+        },
+        answeredSuffix: "answered",
+        pasteToast: "Pasting text is disabled for the Writing test. Please type your own answer.",
+        dropToast: "Dragging and dropping text is disabled for the Writing test.",
+        copiedToast: "Result summary copied to clipboard!",
+        modalPlayTitle: "Play Listening Recording?",
+        modalPlayBody: "You can only play this recording ONCE. Please make sure your volume is turned up and you are ready to answer Questions 1–20.",
+        modalPlayConfirm: "Yes, Play Now",
+        modalPlayCancel: "Not Yet",
+        modalUnansTitle: "Unanswered Questions",
+        modalUnansBody: (n) => `You have ${n} unanswered question${n === 1 ? "" : "s"} out of 80. Once you move to the Writing section, you cannot return to the General Test. Do you want to continue?`,
+        modalUnansConfirm: "Yes, Continue to Writing",
+        modalUnansCancel: "Review Answers",
+        modalAllDoneTitle: "Continue to Writing Section?",
+        modalAllDoneBody: "You have answered all 80 questions! Ready to move on to the 30-minute Writing section?",
+        modalAllDoneConfirm: "Continue to Writing",
+        modalAllDoneCancel: "Stay Here",
+        modalShortTitle: "Short or Empty Writing Response",
+        modalShortBody: "Your writing response is currently very short. Are you sure you want to submit your test now?",
+        modalShortConfirm: "Submit Anyway",
+        modalShortCancel: "Keep Writing",
+        modalSkipTitle: "Skip Writing Section?",
+        modalSkipBody: "Are you sure you want to skip the Writing test and go straight to your results?",
+        modalSkipConfirm: "Yes, Skip & View Results",
+        modalSkipCancel: "Cancel"
+      },
+      fa: {
+        topBarBrand: "آزمون تعیین سطح انگلیسی — آزمون ۱ • استاد حسنی‌نژاد",
+        headerSubtitle: "آزمون تعیین سطح ۱ • استاد حسنی‌نژاد",
+        tabListening: "۱. شنیداری",
+        tabGrammar: "۲. گرامر",
+        tabVocabulary: "۳. واژگان",
+        tabReading: "۴. درک مطلب",
+        welcomeBadge: "انگلیسی بریتانیایی • بزرگسالان",
+        welcomeTitle: "آزمون تعیین سطح زبان انگلیسی — آزمون ۱",
+        welcomeByline: "طراحی و اجرا: استاد حسنی‌نژاد",
+        overviewHeading: "راهنمای آزمون و دستورالعمل‌ها",
+        overviewItem1: "<strong>آزمون عمومی (۶۰ دقیقه):</strong> شامل ۸۰ سؤال چهارگزینه‌ای در ۴ بخش — شنیداری (۲۰)، گرامر (۳۰)، واژگان (۲۰) و درک مطلب (۱۰).",
+        overviewItem2: "<strong>قانون بخش شنیداری:</strong> فایل صوتی Listening <strong>فقط یک بار</strong> پخش می‌شود. پیش از شروع، از وصل بودن هدفون یا بلندگوی خود مطمئن شوید.",
+        overviewItem3: "<strong>نوشتاری و مکالمه (اختیاری):</strong> پس از آزمون عمومی، ۳۰ دقیقه برای بخش Writing فرصت دارید و در پایان راهنمای ارسال ویس Speaking نمایش داده می‌شود.",
+        labelName: "نام و نام خانوادگی",
+        placeholderName: "مثال: سارا محمدی",
+        labelContact: "شماره تماس / تلگرام / واتساپ",
+        placeholderContact: "مثال: ۰۹۱۲۳۴۵۶۷۸۹ یا آیدی تلگرام",
+        startFormError: "لطفاً پیش از شروع، نام کامل و شماره تماس یا آیدی خود را وارد کنید.",
+        startBtn: "شروع آزمون تعیین سطح",
+        audioLockBadge: "فقط یک بار پخش • بدون عقب‌بردن",
+        audioWarning: "<strong>مهم:</strong> شما فقط <strong>یک بار</strong> می‌توانید این فایل صوتی را پخش کنید. پیش از زدن دکمه پخش، صدای دستگاه را تنظیم کنید.",
+        audioErrorNotice: "<strong>فایل صوتی یافت نشد:</strong> لطفاً مطمئن شوید فایل <code class=\"font-mono font-bold bg-rose-100 px-1.5 py-0.5 rounded\" dir=\"ltr\">test1_audio.mp3</code> در کنار همین فایل HTML قرار دارد.",
+        audioPlayBtn: "پخش فایل صوتی (فقط ۱ بار)",
+        audioPlayingBtn: "در حال پخش (۱ از ۱)",
+        audioFinishedBtn: "پخش به پایان رسید (۱ از ۱)",
+        audioReady: "آماده پخش",
+        audioPlaying: "در حال پخش فایل صوتی...",
+        audioFinished: "فایل صوتی تمام شد",
+        audioUnavailable: "فایل صوتی در دسترس نیست",
+        grammarTitle: "بخش ۲: گرامر (سؤالات ۲۱ تا ۵۰)",
+        grammarDesc: "گزینه صحیح را برای تکمیل هر جمله انتخاب کنید.",
+        vocabTitle: "بخش ۳: واژگان (سؤالات ۵۱ تا ۷۰)",
+        vocabDesc: "واژه صحیح را برای تکمیل هر جمله انتخاب کنید.",
+        readingTitle: "بخش ۴: درک مطلب (سؤالات ۷۱ تا ۸۰)",
+        readingDesc: "هر متن را با دقت بخوانید و بهترین گزینه را برای هر سؤال انتخاب کنید.",
+        prevSectionBtn: "بخش قبلی →",
+        nextSectionBtn: "← بخش بعدی",
+        finishGeneralBtn: "پایان آزمون عمومی و رفتن به بخش Writing ←",
+        writingBadge: "بخش ۵ • ۳۰ دقیقه",
+        writingTitle: "آزمون اختیاری نوشتاری (Writing)",
+        writingDesc: "<strong>یکی</strong> از دو موضوع انگلیسی زیر را انتخاب کنید و درباره آن به زبان انگلیسی بنویسید. به تمام سؤالات موضوع پاسخ دهید. پاسخ درست یا غلط وجود ندارد؛ تا جایی که می‌توانید در زمان مجاز بنویسید.",
+        writingRespLabel: "پاسخ شما (به زبان انگلیسی)",
+        wordCountLabel: "تعداد کلمات:",
+        writingPlaceholder: "پاسخ خود را به زبان انگلیسی اینجا تایپ کنید... (کپی و پیست در این بخش غیرفعال است.)",
+        pasteDisabledNote: "توجه: برای سنجش دقیق سطح زبان شما، امکان کپی و پیست در این بخش غیرفعال شده است.",
+        skipWritingBtn: "رد کردن Writing و مشاهده کارنامه",
+        submitAllBtn: "ثبت نهایی آزمون و مشاهده نتیجه",
+        resultsSubtitle: "کارنامه آزمون تعیین سطح ۱ • استاد حسنی‌نژاد",
+        totalScoreLabel: "نمره کل",
+        cefrLabel: "سطح CEFR",
+        gseLabel: "بازه GSE",
+        breakdownHeading: "جزئیات نمره هر بخش",
+        skillListening: "شنیداری (Listening)",
+        skillGrammar: "گرامر (Grammar)",
+        skillVocabulary: "واژگان (Vocabulary)",
+        skillReading: "درک مطلب (Reading)",
+        writingSectionLabel: "بخش نوشتاری (Writing):",
+        sendResultsHeading: "ارسال نتیجه آزمون برای استاد حسنی‌نژاد",
+        sendTelegramBtn: "ارسال از طریق تلگرام",
+        sendWhatsappBtn: "ارسال از طریق واتساپ",
+        copyResultBtn: "کپی خلاصه کارنامه",
+        copiedText: "کپی شد!",
+        speakingBadge: "مرحله پایانی • آزمون مکالمه (پیام صوتی)",
+        speakingTitle: "آزمون اختیاری مکالمه (Speaking)",
+        speakingDesc: "درباره دو موضوع انگلیسی زیر صحبت کنید. پاسخ درست یا غلط وجود ندارد؛ سعی کنید در زمان تعیین‌شده تا حد امکان صحبت کنید. می‌توانید از کادر یادداشت برای برنامه‌ریزی استفاده کنید و سپس یک پیام صوتی (Voice) در پاسخ به هر دو موضوع برای <strong>استاد حسنی‌نژاد</strong> در تلگرام یا واتساپ ارسال کنید.",
+        timerStart: "شروع",
+        timerPause: "توقف",
+        timerReset: "ریست",
+        speakingNotesLabel: "یادداشت‌های برنامه‌ریزی (اختیاری — برای استفاده شخصی پیش از ضبط صدا)",
+        speakingNotesPlaceholder: "کلمات کلیدی یا ایده‌های خود برای Task 1 و Task 2 را اینجا یادداشت کنید...",
+        voiceReadyTitle: "آماده ضبط پیام صوتی هستید؟",
+        voiceReadyDesc: "تلگرام یا واتساپ را باز کنید و ویس پاسخ به Task 1 و Task 2 را برای استاد حسنی‌نژاد بفرستید.",
+        openTelegramBtn: "باز کردن تلگرام",
+        openWhatsappBtn: "باز کردن واتساپ",
+        footerTitle: "آزمون تعیین سطح زبان انگلیسی — آزمون ۱ (فرم A، انگلیسی بریتانیایی، بزرگسالان)",
+        footerByline: "توسط استاد حسنی‌نژاد",
+        secTitles: {
+          listening: "بخش ۱: شنیداری (سؤالات ۱ تا ۲۰)",
+          grammar: "بخش ۲: گرامر (سؤالات ۲۱ تا ۵۰)",
+          vocabulary: "بخش ۳: واژگان (سؤالات ۵۱ تا ۷۰)",
+          reading: "بخش ۴: درک مطلب (سؤالات ۷۱ تا ۸۰)",
+          writing: "بخش ۵: آزمون نوشتاری (Writing)"
+        },
+        answeredSuffix: "پاسخ داده شده",
+        pasteToast: "امکان پیست کردن متن در بخش Writing غیرفعال است. لطفاً خودتان تایپ کنید.",
+        dropToast: "امکان کشیدن و رها کردن متن در بخش Writing غیرفعال است.",
+        copiedToast: "خلاصه کارنامه در حافظه کپی شد!",
+        modalPlayTitle: "پخش فایل صوتی شنیداری؟",
+        modalPlayBody: "این فایل صوتی فقط یک بار پخش می‌شود. لطفاً از تنظیم بودن صدا و آمادگی خود برای پاسخ به سؤالات ۱ تا ۲۰ مطمئن شوید.",
+        modalPlayConfirm: "بله، پخش شود",
+        modalPlayCancel: "فعلاً نه",
+        modalUnansTitle: "سؤالات بی‌پاسخ",
+        modalUnansBody: (n) => `شما به ${n} سؤال از ۸۰ سؤال پاسخ نداده‌اید. پس از رفتن به بخش Writing امکان بازگشت به آزمون عمومی وجود ندارد. آیا ادامه می‌دهید؟`,
+        modalUnansConfirm: "بله، ادامه به Writing",
+        modalUnansCancel: "بررسی پاسخ‌ها",
+        modalAllDoneTitle: "ادامه به بخش Writing؟",
+        modalAllDoneBody: "شما به هر ۸۰ سؤال پاسخ دادید! آیا آماده شروع بخش ۳۰ دقیقه‌ای Writing هستید؟",
+        modalAllDoneConfirm: "شروع بخش Writing",
+        modalAllDoneCancel: "ماندن در این صفحه",
+        modalShortTitle: "متن Writing کوتاه یا خالی است",
+        modalShortBody: "پاسخ بخش نوشتاری شما بسیار کوتاه است. آیا مطمئن هستید که می‌خواهید آزمون را ثبت کنید؟",
+        modalShortConfirm: "ثبت نهایی",
+        modalShortCancel: "ادامه نوشتن",
+        modalSkipTitle: "رد کردن بخش Writing؟",
+        modalSkipBody: "آیا مطمئن هستید که می‌خواهید بدون نوشتن متن، مستقیم به صفحه کارنامه بروید؟",
+        modalSkipConfirm: "بله، مشاهده کارنامه",
+        modalSkipCancel: "انصراف"
+      }
+    };
+
+    /**
+     * =====================================================================
+     * APPLICATION STATE
+     * =====================================================================
+     */
+    const state = {
+      lang: "en",                  // 'en' | 'fa'
+      studentName: "",
+      studentContact: "",
+      currentSection: "listening", // listening | grammar | vocabulary | reading
+      answers: {},                 // { 1: 'c', 2: 'b', ... }
+      audioPlayed: false,
+      audioFinished: false,
+      timerInterval: null,
+      secondsRemaining: CONFIG.GENERAL_TEST_MINUTES * 60,
+      phase: "welcome",            // welcome | general | writing | results
+      speakingTimers: {
+        1: { defaultSec: 60, remaining: 60, interval: null },
+        2: { defaultSec: 90, remaining: 90, interval: null }
+      },
+      finalSummaryText: ""
+    };
+
+    const SECTION_ORDER = ["listening", "grammar", "vocabulary", "reading"];
+
+    /**
+     * Apply UI Language (EN / FA) while keeping exam content strictly English LTR
+     */
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const t = I18N[lang];
+      const isFa = lang === "fa";
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isFa ? "rtl" : "ltr";
+
+      // Update toggle pill highlight
+      document.getElementById("langBadgeEn").className = isFa ? "text-slate-300" : "text-amber-300";
+      document.getElementById("langBadgeFa").className = isFa ? "text-amber-300 font-fa" : "text-slate-300 font-fa";
+
+      // Plain text elements
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      // Rich HTML elements
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+
+      // Placeholders
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.setAttribute("placeholder", t[key]);
+      });
+
+      // Dynamic header & progress text
+      if (state.phase === "writing") {
+        document.getElementById("headerSectionTitle").textContent = t.secTitles.writing;
+      } else {
+        document.getElementById("headerSectionTitle").textContent = t.secTitles[state.currentSection];
+      }
+      updateProgress();
+
+      // Dynamic audio status labels
+      const playBtnText = document.getElementById("playAudioBtnText");
+      const statusLabel = document.getElementById("audioStatusLabel");
+      if (state.audioFinished) {
+        playBtnText.textContent = t.audioFinishedBtn;
+        statusLabel.textContent = t.audioFinished;
+      } else if (state.audioPlayed) {
+        playBtnText.textContent = t.audioPlayingBtn;
+        statusLabel.textContent = t.audioPlaying;
+      } else {
+        playBtnText.textContent = t.audioPlayBtn;
+        statusLabel.textContent = t.audioReady;
+      }
+    }
+
+    /**
+     * =====================================================================
+     * UTILITY HELPERS (Toast, Modal, Time Formatting, Word Count)
+     * =====================================================================
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    function showModal({ title, body, confirmText = "Continue", cancelText = "Cancel", hideCancel = false, onConfirm }) {
+      const overlay = document.getElementById("modalOverlay");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+
+      confirmBtn.textContent = confirmText;
+      cancelBtn.textContent = cancelText;
+      cancelBtn.classList.toggle("hidden", hideCancel);
+
+      overlay.classList.remove("hidden");
+
+      const close = () => overlay.classList.add("hidden");
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => {
+        close();
+        if (typeof onConfirm === "function") onConfirm();
+      };
+    }
+
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    /**
+     * =====================================================================
+     * RENDERING QUESTIONS
+     * =====================================================================
+     */
+    function createQuestionCard(item) {
+      const card = document.createElement("div");
+      card.className = "bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm";
+
+      const formattedQ = item.q.replace(/\n/g, "<br>");
+      let optionsHTML = "";
+      ["a", "b", "c", "d"].forEach((key) => {
+        optionsHTML += `
+          <label class="option-label flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer transition select-none">
+            <input
+              type="radio"
+              name="q_${item.id}"
+              value="${key}"
+              data-qid="${item.id}"
+              class="mt-0.5 w-4 h-4 text-indigo-600 focus:ring-indigo-500 shrink-0"
+            />
+            <span class="text-sm text-slate-700 leading-snug">
+              <strong class="uppercase text-slate-900 mr-1.5">${key}.</strong>${item.opts[key]}
+            </span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="flex items-start gap-3 mb-3.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs shrink-0">
+            ${item.id}
+          </span>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed pt-0.5">${formattedQ}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${optionsHTML}
+        </div>
+      `;
+
+      // Listen for answer selection
+      card.querySelectorAll(`input[name="q_${item.id}"]`).forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          state.answers[item.id] = e.target.value;
+          card.querySelectorAll(".option-label").forEach((lbl) => {
+            lbl.classList.remove("border-indigo-600", "bg-indigo-50/70", "ring-1", "ring-indigo-600");
+            lbl.classList.add("border-slate-200");
+          });
+          const parentLbl = e.target.closest(".option-label");
+          parentLbl.classList.remove("border-slate-200");
+          parentLbl.classList.add("border-indigo-600", "bg-indigo-50/70", "ring-1", "ring-indigo-600");
+          updateProgress();
+        });
+      });
+
+      return card;
+    }
+
+    function renderAllQuestions() {
+      // 1. Listening
+      const listeningContainer = document.getElementById("listeningQuestionsContainer");
+      LISTENING_GROUPS.forEach((group) => {
+        const groupWrap = document.createElement("div");
+        groupWrap.className = "space-y-3";
+        groupWrap.innerHTML = `
+          <div class="px-1">
+            <h3 class="text-base font-bold text-indigo-700">${group.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600">${group.instruction}</p>
+          </div>
+        `;
+        group.questions.forEach((q) => groupWrap.appendChild(createQuestionCard(q)));
+        listeningContainer.appendChild(groupWrap);
+      });
+
+      // 2. Grammar
+      const grammarContainer = document.getElementById("grammarQuestionsContainer");
+      GRAMMAR_QUESTIONS.forEach((q) => grammarContainer.appendChild(createQuestionCard(q)));
+
+      // 3. Vocabulary
+      const vocabContainer = document.getElementById("vocabularyQuestionsContainer");
+      VOCABULARY_QUESTIONS.forEach((q) => vocabContainer.appendChild(createQuestionCard(q)));
+
+      // 4. Reading
+      const readingContainer = document.getElementById("readingQuestionsContainer");
+      READING_PASSAGES.forEach((passage) => {
+        const block = document.createElement("div");
+        block.className = "space-y-4";
+
+        const metaHtml = passage.meta.length
+          ? `<div class="mb-3 pb-3 border-b border-slate-200 text-xs sm:text-sm font-mono text-slate-600 space-y-0.5">${passage.meta.map((m) => `<div>${m}</div>`).join("")}</div>`
+          : "";
+
+        const paraHtml = passage.paragraphs
+          .map((p) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${p}</p>`)
+          .join("");
+
+        const passageCard = document.createElement("div");
+        passageCard.className = "bg-white rounded-2xl border-l-4 border-indigo-600 border-y border-r border-slate-200 p-5 sm:p-6 shadow-sm space-y-3";
+        passageCard.innerHTML = `
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">${passage.title}</span>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${passage.instruction}</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80 space-y-3">
+            ${metaHtml}
+            ${paraHtml}
+          </div>
+        `;
+        block.appendChild(passageCard);
+
+        passage.questions.forEach((q) => block.appendChild(createQuestionCard(q)));
+        readingContainer.appendChild(block);
+      });
+    }
+
+    /**
+     * =====================================================================
+     * PROGRESS & SECTION NAVIGATION
+     * =====================================================================
+     */
+    function updateProgress() {
+      const answered = Object.keys(state.answers).length;
+      const pct = Math.round((answered / 80) * 100);
+      const t = I18N[state.lang];
+      document.getElementById("answeredCountText").textContent = `${answered} / 80 ${t.answeredSuffix}`;
+      document.getElementById("progressPercentText").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    function switchSection(sectionName) {
+      state.currentSection = sectionName;
+      document.getElementById("headerSectionTitle").textContent = I18N[state.lang].secTitles[sectionName];
+
+      // Show/hide section containers
+      document.querySelectorAll(".test-section").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(`section-${sectionName}`).classList.remove("hidden");
+
+      // Update tab styles
+      document.querySelectorAll(".section-tab").forEach((btn) => {
+        const isActive = btn.dataset.section === sectionName;
+        if (isActive) {
+          btn.classList.add("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
+          btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+        } else {
+          btn.classList.remove("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
+          btn.classList.add("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+        }
+      });
+
+      // Update Previous / Next / Finish buttons
+      const idx = SECTION_ORDER.indexOf(sectionName);
+      document.getElementById("prevSectionBtn").disabled = idx === 0;
+      const isLast = idx === SECTION_ORDER.length - 1;
+      document.getElementById("nextSectionBtn").classList.toggle("hidden", isLast);
+      document.getElementById("finishGeneralBtn").classList.toggle("hidden", !isLast);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =====================================================================
+     * COUNTDOWN TIMER (General Test: 60 min | Writing: 30 min)
+     * =====================================================================
+     */
+    function startCountdown(minutes, onExpire) {
+      clearInterval(state.timerInterval);
+      state.secondsRemaining = minutes * 60;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.secondsRemaining -= 1;
+        updateTimerUI();
+
+        if (state.secondsRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          if (typeof onExpire === "function") onExpire();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const badge = document.getElementById("timerBadge");
+      display.textContent = formatTime(state.secondsRemaining);
+
+      badge.classList.remove(
+        "bg-indigo-50", "text-indigo-700", "border-indigo-200",
+        "bg-amber-50", "text-amber-700", "border-amber-300",
+        "bg-rose-50", "text-rose-700", "border-rose-300", "animate-pulse"
+      );
+
+      if (state.secondsRemaining <= 180) {
+        badge.classList.add("bg-rose-50", "text-rose-700", "border-rose-300", "animate-pulse");
+      } else if (state.secondsRemaining <= 600) {
+        badge.classList.add("bg-amber-50", "text-amber-700", "border-amber-300");
+      } else {
+        badge.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-200");
+      }
+    }
+
+    /**
+     * =====================================================================
+     * STRICT 1-PLAY LISTENING AUDIO PLAYER
+     * =====================================================================
+     */
+    function setupAudioPlayer() {
+      const audio = document.getElementById("listeningAudio");
+      const playBtn = document.getElementById("playAudioBtn");
+      const playBtnText = document.getElementById("playAudioBtnText");
+      const statusLabel = document.getElementById("audioStatusLabel");
+      const currentTimeEl = document.getElementById("audioCurrentTime");
+      const durationEl = document.getElementById("audioDuration");
+      const progressFill = document.getElementById("audioProgressFill");
+      const warningText = document.getElementById("audioWarningText");
+      const errorNotice = document.getElementById("audioErrorNotice");
+
+      audio.src = CONFIG.AUDIO_FILE;
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (!isNaN(audio.duration)) {
+          durationEl.textContent = formatTime(audio.duration);
+        }
+        errorNotice.classList.add("hidden");
+      });
+
+      audio.addEventListener("error", () => {
+        errorNotice.classList.remove("hidden");
+        statusLabel.textContent = I18N[state.lang].audioUnavailable;
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        if (audio.duration > 0) {
+          const pct = (audio.currentTime / audio.duration) * 100;
+          progressFill.style.width = `${pct}%`;
+        }
+      });
+
+      audio.addEventListener("ended", () => {
+        state.audioFinished = true;
+        playBtn.disabled = true;
+        playBtnText.textContent = I18N[state.lang].audioFinishedBtn;
+        statusLabel.textContent = I18N[state.lang].audioFinished;
+        progressFill.style.width = "100%";
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (state.audioPlayed) return;
+        const t = I18N[state.lang];
+
+        showModal({
+          title: t.modalPlayTitle,
+          body: t.modalPlayBody,
+          confirmText: t.modalPlayConfirm,
+          cancelText: t.modalPlayCancel,
+          onConfirm: () => {
+            audio.play()
+              .then(() => {
+                state.audioPlayed = true;
+                playBtn.disabled = true;
+                playBtnText.textContent = I18N[state.lang].audioPlayingBtn;
+                statusLabel.textContent = I18N[state.lang].audioPlaying;
+                warningText.classList.add("hidden");
+              })
+              .catch(() => {
+                errorNotice.classList.remove("hidden");
+                showToast("Could not play audio. Make sure test1_audio.mp3 is in the same folder.");
+              });
+          }
+        });
+      });
+    }
+
+    /**
+     * =====================================================================
+     * TRANSITION TO WRITING SECTION
+     * =====================================================================
+     */
+    function goToWritingSection() {
+      const audio = document.getElementById("listeningAudio");
+      if (audio && !audio.paused) audio.pause();
+
+      state.phase = "writing";
+      document.getElementById("viewGeneralTest").classList.add("hidden");
+      document.getElementById("generalProgressWrap").classList.add("hidden");
+      document.getElementById("viewWriting").classList.remove("hidden");
+      document.getElementById("headerSectionTitle").textContent = I18N[state.lang].secTitles.writing;
+
+      startCountdown(CONFIG.WRITING_TEST_MINUTES, () => {
+        showToast("Writing time is up! Submitting your test...");
+        finalizeAndShowResults(false);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =====================================================================
+     * SCORING & OFFICIAL PEARSON GSE / CEFR PLACEMENT
+     * =====================================================================
+     */
+    function calculateScores() {
+      let listening = 0;
+      let grammar = 0;
+      let vocabulary = 0;
+      let reading = 0;
+
+      LISTENING_GROUPS.forEach((g) => {
+        g.questions.forEach((q) => {
+          if (state.answers[q.id] === q.ans) listening++;
+        });
+      });
+
+      GRAMMAR_QUESTIONS.forEach((q) => {
+        if (state.answers[q.id] === q.ans) grammar++;
+      });
+
+      VOCABULARY_QUESTIONS.forEach((q) => {
+        if (state.answers[q.id] === q.ans) vocabulary++;
+      });
+
+      READING_PASSAGES.forEach((p) => {
+        p.questions.forEach((q) => {
+          if (state.answers[q.id] === q.ans) reading++;
+        });
+      });
+
+      const total = listening + grammar + vocabulary + reading;
+
+      // Official Test 1 Score Placement Chart
+      let gse = "< 22";
+      let cefr = "Below A1";
+      let note = "";
+
+      if (total <= 4) {
+        gse = "< 22";
+        cefr = "Below A1";
+      } else if (total <= 35) {
+        gse = "22–29";
+        cefr = "A1";
+      } else if (total <= 56) {
+        gse = "30–35";
+        cefr = "A2";
+      } else if (total <= 68) {
+        gse = "36–42";
+        cefr = "A2+";
+      } else if (total <= 75) {
+        gse = "43–50";
+        cefr = "B1";
+      } else {
+        gse = "> 50";
+        cefr = "B1+ or higher";
+        note = "Suggest taking General Test 2 for more accurate placement.";
+      }
+
+      return { listening, grammar, vocabulary, reading, total, gse, cefr, note };
+    }
+
+    /**
+     * =====================================================================
+     * FINALIZE, SUBMIT TO GOOGLE SHEETS, AND RENDER RESULTS
+     * =====================================================================
+     */
+    function finalizeAndShowResults(skippedWriting = false) {
+      clearInterval(state.timerInterval);
+      state.phase = "results";
+
+      const scores = calculateScores();
+      const selectedTopicEl = document.querySelector('input[name="writingTopic"]:checked');
+      const essayText = skippedWriting ? "" : document.getElementById("writingEssay").value.trim();
+      const writingWords = skippedWriting ? 0 : countWords(essayText);
+      const writingTopic = skippedWriting || writingWords === 0 ? "Skipped" : (selectedTopicEl ? selectedTopicEl.value : "Topic 1");
+
+      // Switch views
+      document.getElementById("examHeader").classList.add("hidden");
+      document.getElementById("viewGeneralTest").classList.add("hidden");
+      document.getElementById("viewWriting").classList.add("hidden");
+      document.getElementById("viewResults").classList.remove("hidden");
+
+      // Populate UI
+      document.getElementById("resStudentName").textContent = state.studentName;
+      document.getElementById("resTotalScore").textContent = scores.total;
+      document.getElementById("resCefrLevel").textContent = scores.cefr;
+      document.getElementById("resGseLevel").textContent = scores.gse;
+      document.getElementById("resListening").textContent = scores.listening;
+      document.getElementById("resGrammar").textContent = scores.grammar;
+      document.getElementById("resVocabulary").textContent = scores.vocabulary;
+      document.getElementById("resReading").textContent = scores.reading;
+
+      if (scores.note) {
+        document.getElementById("resNoteText").textContent = scores.note;
+        document.getElementById("resNoteBox").classList.remove("hidden");
+      } else {
+        document.getElementById("resNoteBox").classList.add("hidden");
+      }
+
+      document.getElementById("resWritingStatus").textContent =
+        writingTopic === "Skipped"
+          ? "Skipped"
+          : `${writingTopic} (${writingWords} words)`;
+
+      // Build formatted result summary for Telegram / WhatsApp / Clipboard
+      const summaryLines = [
+        "📋 English Placement Test — Test 1 Result",
+        `👤 Name: ${state.studentName}`,
+        `📞 Contact: ${state.studentContact}`,
+        `🏆 Total Score: ${scores.total} / 80`,
+        `🎯 CEFR Level: ${scores.cefr} (GSE ${scores.gse})`,
+        `📊 Breakdown: Listening ${scores.listening}/20 | Grammar ${scores.grammar}/30 | Vocabulary ${scores.vocabulary}/20 | Reading ${scores.reading}/10`,
+        `✍️ Writing: ${writingTopic === "Skipped" ? "Skipped" : `${writingTopic} (${writingWords} words)`}`
+      ];
+      if (scores.note) summaryLines.push(`ℹ️ Note: ${scores.note}`);
+      state.finalSummaryText = summaryLines.join("\n");
+
+      const encodedMsg = encodeURIComponent(state.finalSummaryText);
+      document.getElementById("sendTelegramBtn").href = `${CONFIG.TELEGRAM_URL}?text=${encodedMsg}`;
+      document.getElementById("sendWhatsappBtn").href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+      // Send to Google Sheets if configured
+      const syncStatusText = document.getElementById("syncStatusText");
+      if (CONFIG.GOOGLE_SCRIPT_URL && CONFIG.GOOGLE_SCRIPT_URL !== "YOUR_GOOGLE_SCRIPT_URL_HERE") {
+        syncStatusText.textContent = "Saving to Teacher's Sheet...";
+        const payload = {
+          name: state.studentName,
+          contact: state.studentContact,
+          listening: scores.listening,
+          grammar: scores.grammar,
+          vocabulary: scores.vocabulary,
+          reading: scores.reading,
+          total: scores.total,
+          gse: scores.gse,
+          cefr: scores.cefr,
+          note: scores.note,
+          writingTopic: writingTopic,
+          writingWords: writingWords,
+          writingEssay: essayText
+        };
+
+        fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+          .then(() => {
+            syncStatusText.textContent = "Saved to Teacher's Sheet";
+          })
+          .catch(() => {
+            syncStatusText.textContent = "Ready to send via Telegram/WhatsApp";
+          });
+      } else {
+        syncStatusText.textContent = "Ready to send via Telegram/WhatsApp";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =====================================================================
+     * SPEAKING PRACTICE TIMERS (60s & 90s)
+     * =====================================================================
+     */
+    function setupSpeakingTimer(taskNum) {
+      const display = document.getElementById(`speakingTimer${taskNum}`);
+      const startBtn = document.getElementById(`startSpeak${taskNum}Btn`);
+      const resetBtn = document.getElementById(`resetSpeak${taskNum}Btn`);
+      const t = state.speakingTimers[taskNum];
+
+      startBtn.addEventListener("click", () => {
+        const tLabels = I18N[state.lang];
+        if (t.interval) {
+          clearInterval(t.interval);
+          t.interval = null;
+          startBtn.textContent = tLabels.timerStart;
+          return;
+        }
+        if (t.remaining <= 0) t.remaining = t.defaultSec;
+        startBtn.textContent = tLabels.timerPause;
+        t.interval = setInterval(() => {
+          t.remaining -= 1;
+          display.textContent = formatTime(t.remaining);
+          if (t.remaining <= 0) {
+            clearInterval(t.interval);
+            t.interval = null;
+            startBtn.textContent = I18N[state.lang].timerStart;
+            showToast(`Task ${taskNum} time is up!`);
+          }
+        }, 1000);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        clearInterval(t.interval);
+        t.interval = null;
+        t.remaining = t.defaultSec;
+        display.textContent = formatTime(t.remaining);
+        startBtn.textContent = I18N[state.lang].timerStart;
+      });
+    }
+
+    /**
+     * =====================================================================
+     * INITIALIZATION & EVENT LISTENERS
+     * =====================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAllQuestions();
+      setupAudioPlayer();
+      setupSpeakingTimer(1);
+      setupSpeakingTimer(2);
+
+      // Language Toggle (EN / فارسی)
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        applyLanguage(state.lang === "en" ? "fa" : "en");
+      });
+
+      // Start Form Submission
+      document.getElementById("startForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("studentName").value.trim();
+        const contactVal = document.getElementById("studentContact").value.trim();
+        const errEl = document.getElementById("startFormError");
+
+        if (!nameVal || !contactVal) {
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        state.studentName = nameVal;
+        state.studentContact = contactVal;
+        state.phase = "general";
+
+        document.getElementById("viewWelcome").classList.add("hidden");
+        document.getElementById("examHeader").classList.remove("hidden");
+        document.getElementById("viewGeneralTest").classList.remove("hidden");
+
+        switchSection("listening");
+        startCountdown(CONFIG.GENERAL_TEST_MINUTES, () => {
+          showToast("General Test time is up! Moving to the Writing section.");
+          goToWritingSection();
+        });
+      });
+
+      // Section Tab Clicks
+      document.querySelectorAll(".section-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchSection(btn.dataset.section));
+      });
+
+      // Previous / Next Section Buttons
+      document.getElementById("prevSectionBtn").addEventListener("click", () => {
+        const idx = SECTION_ORDER.indexOf(state.currentSection);
+        if (idx > 0) switchSection(SECTION_ORDER[idx - 1]);
+      });
+
+      document.getElementById("nextSectionBtn").addEventListener("click", () => {
+        const idx = SECTION_ORDER.indexOf(state.currentSection);
+        if (idx < SECTION_ORDER.length - 1) switchSection(SECTION_ORDER[idx + 1]);
+      });
+
+      // Finish General Test Button
+      document.getElementById("finishGeneralBtn").addEventListener("click", () => {
+        const answered = Object.keys(state.answers).length;
+        const unanswered = 80 - answered;
+        const t = I18N[state.lang];
+
+        if (unanswered > 0) {
+          showModal({
+            title: t.modalUnansTitle,
+            body: t.modalUnansBody(unanswered),
+            confirmText: t.modalUnansConfirm,
+            cancelText: t.modalUnansCancel,
+            onConfirm: goToWritingSection
+          });
+        } else {
+          showModal({
+            title: t.modalAllDoneTitle,
+            body: t.modalAllDoneBody,
+            confirmText: t.modalAllDoneConfirm,
+            cancelText: t.modalAllDoneCancel,
+            onConfirm: goToWritingSection
+          });
+        }
+      });
+
+      // Writing Topic Card Visual Selection
+      document.querySelectorAll('input[name="writingTopic"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          document.querySelectorAll(".writing-topic-card").forEach((card) => {
+            card.classList.remove("border-indigo-600", "bg-indigo-50/40");
+            card.classList.add("border-slate-200", "bg-white");
+          });
+          const activeCard = radio.closest(".writing-topic-card");
+          activeCard.classList.remove("border-slate-200", "bg-white");
+          activeCard.classList.add("border-indigo-600", "bg-indigo-50/40");
+        });
+      });
+
+      // Writing Textarea: Live Word Counter + Disable Paste / Drop
+      const essayEl = document.getElementById("writingEssay");
+      essayEl.addEventListener("input", () => {
+        document.getElementById("wordCountDisplay").textContent = countWords(essayEl.value);
+      });
+
+      essayEl.addEventListener("paste", (e) => {
+        e.preventDefault();
+        showToast(I18N[state.lang].pasteToast);
+      });
+
+      essayEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        showToast(I18N[state.lang].dropToast);
+      });
+
+      // Submit Test & View Results
+      document.getElementById("submitAllBtn").addEventListener("click", () => {
+        const words = countWords(essayEl.value);
+        const t = I18N[state.lang];
+        if (words < 10) {
+          showModal({
+            title: t.modalShortTitle,
+            body: t.modalShortBody,
+            confirmText: t.modalShortConfirm,
+            cancelText: t.modalShortCancel,
+            onConfirm: () => finalizeAndShowResults(false)
+          });
+        } else {
+          finalizeAndShowResults(false);
+        }
+      });
+
+      // Skip Writing Button
+      document.getElementById("skipWritingBtn").addEventListener("click", () => {
+        const t = I18N[state.lang];
+        showModal({
+          title: t.modalSkipTitle,
+          body: t.modalSkipBody,
+          confirmText: t.modalSkipConfirm,
+          cancelText: t.modalSkipCancel,
+          onConfirm: () => finalizeAndShowResults(true)
+        });
+      });
+
+      // Copy Result Summary (using execCommand fallback for iframe compatibility)
+      document.getElementById("copyResultBtn").addEventListener("click", () => {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = state.finalSummaryText;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          const btnText = document.getElementById("copyResultBtnText");
+          btnText.textContent = I18N[state.lang].copiedText;
+          showToast(I18N[state.lang].copiedToast);
+          setTimeout(() => {
+            btnText.textContent = I18N[state.lang].copyResultBtn;
+          }, 2200);
+        } catch (err) {
+          showToast("Could not copy automatically. Please use Telegram or WhatsApp.");
+        }
+        document.body.removeChild(tempArea);
+      });
+    });
+  </script>
+</body>
+</html>
